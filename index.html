@@ -424,6 +424,35 @@
         }
         .avg-cell { background-color: #f0fdf4 !important; font-weight: 800; color: #166534; font-size: 11.5px; padding: 2px 1px !important; white-space: nowrap !important; width: 60px; min-width: 54px; max-width: 66px; }
         .total-cell { background-color: #eff6ff !important; font-weight: 800; color: #1d4ed8; font-size: 12px; padding: 2px 1px !important; white-space: nowrap !important; width: 72px; min-width: 66px; max-width: 80px; }
+        .total-cell.total-below-half,
+        body.theme-girls .total-cell.total-below-half {
+            background-color: #fee2e2 !important;
+            color: #dc2626 !important;
+            border-color: #fca5a5 !important;
+        }
+        .slot-fill-full-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2px;
+            padding: 1px 4px;
+            font-size: 9.5px;
+            line-height: 1.1;
+            border: 1px solid #10b981;
+            border-radius: 4px;
+            background: #ecfdf5;
+            color: #047857;
+            cursor: pointer;
+            font-weight: 700;
+            transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+        }
+        .slot-fill-full-btn:hover {
+            background: #10b981;
+            color: #ffffff;
+        }
+        .slot-fill-full-btn:active {
+            transform: scale(0.94);
+        }
 
         /* وضع ملء الشاشة وتوسيع العرض لجدول الرصد */
         body.layout-fullscreen .sidebar { display: none !important; }
@@ -1085,7 +1114,7 @@
     <aside class="sidebar">
         <div class="sidebar-header">
             <h2><i class="fas fa-graduation-cap"></i> سجل الدرجات الذكي</h2>
-            <p id="sidebar-subtitle">نظام متابعة ورصد الدرجات (v10.0)</p>
+            <p id="sidebar-subtitle">نظام متابعة ورصد الدرجات (v11.0)</p>
         </div>
         <ul class="nav-menu">
             <li class="nav-item active" onclick="switchTab('dashboard', this)">
@@ -1139,7 +1168,7 @@
             <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
                 <span id="cloud-sync-badge" class="badge" style="background: #f0fdf4; color: #166534; font-size: 0.8rem; font-weight: 700; border: 1.5px solid #86efac; padding: 4px 10px; border-radius: 9999px; display: inline-flex; align-items: center; gap: 4px; cursor: pointer;" onclick="triggerManualCloudSync()" title="المزامنة السحابية المشفّرة (Zero-Knowledge) - اضغط للمزامنة الفورية"><i class="fas fa-cloud"></i> <span>☁️ متزامن سحابياً</span></span>
                 <div id="licenseHeaderBadgeContainer" style="display: flex; align-items: center;"></div>
-                <span id="app-version-badge" class="badge" style="background: #e2e8f0; color: #1e293b; font-size: 0.8rem; font-weight: 800; border: 1.5px solid #cbd5e1; padding: 4px 10px; border-radius: 9999px;">v10.0</span>
+                <span id="app-version-badge" class="badge" style="background: #e2e8f0; color: #1e293b; font-size: 0.8rem; font-weight: 800; border: 1.5px solid #cbd5e1; padding: 4px 10px; border-radius: 9999px;">v11.0</span>
                 <span id="whatsapp-status-badge" class="badge badge-success"><i class="fab fa-whatsapp"></i> واتساب مفعل</span>
                 <div style="text-align: left;">
                     <div id="top-teacher-name" style="font-weight: 700; font-size: 0.9rem;">المعلم: ---</div>
@@ -2156,6 +2185,44 @@
             <div style="display: flex; gap: 0.75rem; justify-content: center;">
                 <button type="button" id="confirm-modal-btn-cancel" class="btn btn-outline" style="min-width: 110px; padding: 0.65rem 1.35rem; font-weight: 700;" onclick="closeConfirmDialog(false)">إلغاء</button>
                 <button type="button" id="confirm-modal-btn-ok" class="btn btn-danger" style="min-width: 120px; padding: 0.65rem 1.35rem; font-weight: 700;" onclick="closeConfirmDialog(true)">نعم، تأكيد</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة إشعار التحديث والتنبيه التقني بأخذ نسخة احتياطية (v11.0) -->
+    <div id="app-update-notice-modal" class="modal-backdrop" style="display: none; z-index: 1000001;">
+        <div class="modal-content" style="max-width: 520px; border-radius: 1rem; padding: 1.75rem; border: 1px solid rgba(15, 118, 110, 0.25); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45); text-align: right;">
+            <div style="display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1rem;">
+                <div style="width: 50px; height: 50px; border-radius: 12px; background: linear-gradient(135deg, #0f766e, #14b8a6); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.45rem; flex-shrink: 0;">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <div>
+                    <h3 style="margin: 0; font-size: 1.2rem; color: var(--secondary); font-weight: 800;">تم تحديث النظام إلى الإصدار v11.0</h3>
+                    <span style="font-size: 0.82rem; color: var(--text-muted); font-weight: 600;">تحديث برمجي لتحسين سرعة ودقة رصد الدرجات</span>
+                </div>
+            </div>
+
+            <div style="background: #f8fafc; border: 1px solid var(--border); border-radius: 0.65rem; padding: 0.9rem 1rem; margin-bottom: 1rem; font-size: 0.9rem; line-height: 1.7; color: #334155;">
+                <div style="font-weight: 800; color: var(--primary); margin-bottom: 0.35rem;"><i class="fas fa-sparkles"></i> أبرز الميزات المضافة في هذا الإصدار:</div>
+                <ul style="margin: 0; padding-right: 1.2rem;">
+                    <li>إمكانية <strong>منح الدرجة الكاملة لجميع الطلاب دفعة واحدة</strong> لكل خانة تقييم على حدة مباشرة من رأس العمود.</li>
+                    <li>تمييز خانة <strong>المجموع الكلي باللون الأحمر</strong> تلقائياً في حال انخفاض مجموع الطالب عن <strong>50%</strong>.</li>
+                </ul>
+            </div>
+
+            <div style="background: #fffbeb; border: 1.5px solid #f59e0b; border-right: 5px solid #d97706; border-radius: 0.65rem; padding: 0.95rem 1rem; margin-bottom: 1.35rem; font-size: 0.88rem; line-height: 1.75; color: #78350f;">
+                <div style="font-weight: 800; color: #b45309; margin-bottom: 0.35rem; display: flex; align-items: center; gap: 0.4rem;">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>تنبيه برمجي هام — سلامة البيانات والنسخ الاحتياطي (Backup Policy):</span>
+                </div>
+                <p style="margin: 0;">
+                    نظراً لاعتماد التطبيق على قواعد البيانات المحلية داخل بيئة المتصفح (<strong>IndexedDB / Local Storage</strong>)، فإن عمليات تحديث النظام أو مسح ذاكرة التخزين المؤقت (<strong>Cache</strong>) أو تغيير الجهاز قد تؤثر على استمرارية السجلات المحلية. نوصي بشدة بإجراء تصدير دوري للنسخة الاحتياطية (<strong>JSON Backup</strong>) وحفظها في مسار تخزين خارجي آمن لضمان استرداد البيانات فوراً ودون أي فقدان (<strong>Zero Data Loss</strong>).
+                </p>
+            </div>
+
+            <div style="display: flex; gap: 0.65rem; justify-content: flex-end; flex-wrap: wrap;">
+                <button type="button" class="btn btn-outline" onclick="closeUpdateNoticeModal()"><i class="fas fa-check"></i> تم الاطلاع، متابعة</button>
+                <button type="button" class="btn btn-success" onclick="closeUpdateNoticeAndBackup()"><i class="fas fa-download"></i> تصدير نسخة احتياطية الآن</button>
             </div>
         </div>
     </div>
@@ -5496,13 +5563,16 @@
                 var headerBg = isGirls ? '#fae8ff' : '#dbeafe';
                 var headerColor = isGirls ? '#701a75' : '#1e3a8a';
                 theadRow1 += '<th colspan="' + (t.slots + 1) + '" style="background: ' + headerBg + '; color: ' + headerColor + '; padding: 4px 3px; font-size: 11px; white-space: normal; overflow: visible; text-overflow: clip; vertical-align: middle; line-height: 1.25;">' + t.name + ' (من ' + t.max + ')</th>';
-                for (var i = 1; i <= t.slots; i++) theadRow2 += '<th style="font-size: 11px; width: 38px; min-width: 34px; max-width: 42px; padding: 2px 1px; font-weight: 700;">خ' + i + '</th>';
+                for (var i = 1; i <= t.slots; i++) {
+                    var slotIdx = i - 1;
+                    theadRow2 += '<th style="font-size: 11px; width: 42px; min-width: 38px; max-width: 48px; padding: 2px 1px; font-weight: 700;"><div>خ' + i + '</div><button type="button" class="slot-fill-full-btn" title="منح الدرجة الكاملة (' + t.max + ') لجميع ' + (isGirls ? 'الطالبات' : 'الطلاب') + ' في خ' + i + '" onclick="fillFullMarksForSlot(\'' + sub.id + '\', \'' + t.id + '\', ' + slotIdx + ')"><i class="fas fa-check-double"></i></button></th>';
+                }
                 var sumBg = isGirls ? '#fdf2f8' : '#dcfce7';
                 var sumColor = isGirls ? '#9d174d' : '#166534';
                 theadRow2 += '<th style="background: ' + sumBg + '; color: ' + sumColor + '; width: 60px; min-width: 54px; max-width: 66px; padding: 2px 1px; font-size: 11px; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.2;">المجموع<br><small>(÷' + t.slots + ')</small></th>';
             });
 
-            var grandMax = sub.types.reduce(function(sum, t) { return sum + t.max; }, 0);
+            var grandMax = sub.types.reduce(function(sum, t) { return sum + (parseFloat(t.max) || 0); }, 0);
             var grandBg = isGirls ? '#581c87' : '#1e293b';
             theadRow1 += '<th rowspan="2" style="background: ' + grandBg + '; color: white; width: 72px; min-width: 66px; max-width: 80px; padding: 3px 2px; font-size: 11px; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.2;">المجموع الكلي<br><small>(من ' + grandMax + ')</small></th></tr>';
             theadRow2 += '</tr>';
@@ -5525,7 +5595,9 @@
                     rowHtml += '<td class="avg-cell" id="avg_' + stu.id + '_' + t.id + '">' + typeAvg + '</td>';
                 });
 
-                rowHtml += '<td class="total-cell" id="total_' + stu.id + '">' + (+studentGrandTotal.toFixed(2)) + '</td></tr>';
+                var roundedGrandTotal = +studentGrandTotal.toFixed(2);
+                var isBelowHalf = grandMax > 0 && roundedGrandTotal < (grandMax * 0.5);
+                rowHtml += '<td class="total-cell' + (isBelowHalf ? ' total-below-half' : '') + '" id="total_' + stu.id + '">' + roundedGrandTotal + '</td></tr>';
                 tbodyHtml += rowHtml;
             });
 
@@ -5686,7 +5758,9 @@
             var sub = appData.subjects.find(function(s) { return s.id === subId; });
             if (!sub) return;
             var grandTotal = 0;
+            var grandMax = 0;
             sub.types.forEach(function(t) {
+                grandMax += (parseFloat(t.max) || 0);
                 var sum = 0;
                 for (var s = 0; s < t.slots; s++) {
                     var val = appData.grades[subId + '_' + stuId + '_' + t.id + '_' + s];
@@ -5698,7 +5772,52 @@
                 grandTotal += avg;
             });
             var totalCell = document.getElementById('total_' + stuId);
-            if (totalCell) totalCell.textContent = +grandTotal.toFixed(2);
+            if (totalCell) {
+                var roundedTotal = +grandTotal.toFixed(2);
+                totalCell.textContent = roundedTotal;
+                if (grandMax > 0 && roundedTotal < (grandMax * 0.5)) {
+                    totalCell.classList.add('total-below-half');
+                } else {
+                    totalCell.classList.remove('total-below-half');
+                }
+            }
+        }
+
+        async function fillFullMarksForSlot(subId, typeId, slot) {
+            var sub = (appData.subjects || []).find(function(s) { return s.id === subId; });
+            var typeObj = sub ? (sub.types || []).find(function(t) { return t.id === typeId; }) : null;
+            if (!sub || !typeObj) return;
+
+            var selectedGrade = document.getElementById('entry-grade-select') ? document.getElementById('entry-grade-select').value : '';
+            var selectedClass = document.getElementById('entry-class-select') ? document.getElementById('entry-class-select').value : '';
+            var students = (appData.students || []).filter(function(s) { return s.grade === selectedGrade && s.className === selectedClass; });
+            var isGirls = appData.settings && appData.settings.gender === 'girls';
+
+            if (students.length === 0) {
+                showToast('لا يوجد ' + (isGirls ? 'طالبات' : 'طلاب') + ' في هذا الفصل لتعبئة الدرجات!', 'warning');
+                return;
+            }
+
+            var maxVal = parseFloat(typeObj.max);
+            if (isNaN(maxVal)) return;
+
+            var confirmMsg = 'هل تريد منح الدرجة الكاملة (' + maxVal + ') لجميع ' + (isGirls ? 'الطالبات' : 'الطلاب') + ' في (' + selectedGrade + ' - فصل ' + selectedClass + ') لخانة (' + typeObj.name + ' - خ' + (slot + 1) + ')؟';
+            var confirmed = false;
+            if (typeof showConfirmDialog === 'function') {
+                confirmed = await showConfirmDialog(confirmMsg, 'منح الدرجة الكاملة للخانة', 'fas fa-check-double', 'btn-success', 'نعم، منح الدرجة الكاملة');
+            } else {
+                confirmed = window.confirm(confirmMsg);
+            }
+            if (!confirmed) return;
+
+            students.forEach(function(stu) {
+                var key = sub.id + '_' + stu.id + '_' + typeObj.id + '_' + slot;
+                appData.grades[key] = maxVal;
+            });
+
+            await saveData();
+            renderGradeEntryTable();
+            showToast('تم منح الدرجة الكاملة (' + maxVal + ') لجميع ' + (isGirls ? 'الطالبات' : 'الطلاب') + ' في (' + typeObj.name + ' - خ' + (slot + 1) + ') بنجاح!', 'success');
         }
 
         function getSelectedTermAndPeriod(overrideTerm, overridePeriod) {
@@ -7371,6 +7490,7 @@
         window.onPreviewParamsChange = onPreviewParamsChange;
         window.updateArchiveSuggestedTitle = updateArchiveSuggestedTitle;
         window.clearCurrentGradeCells = clearCurrentGradeCells;
+        window.fillFullMarksForSlot = fillFullMarksForSlot;
 
         function renderDashboard() {
             document.getElementById('dash-total-students').textContent = appData.students.length;
@@ -7703,13 +7823,22 @@
                 if (errEl) errEl.style.display = 'none';
 
                 // التحقق من حالة الاشتراك والترخيص بعد فتح الرقم السري
+                var isLicenseLocked = false;
                 if (window.LicenseGuard) {
                     var lic = window.LicenseGuard.evaluate();
                     if (lic && lic.isLocked) {
+                        isLicenseLocked = true;
                         window.LicenseGuard.openActivationModal(false);
                     } else {
                         updateSubscriptionUI();
                     }
+                }
+
+                // إظهار رسالة التحديث والتنبيه التقني للنسخ الاحتياطي مرة واحدة لكل إصدار
+                if (!isLicenseLocked && typeof showUpdateBackupNoticeIfNeeded === 'function') {
+                    setTimeout(function() {
+                        showUpdateBackupNoticeIfNeeded();
+                    }, 350);
                 }
 
                 // فحص ومزامنة السحابة المشفّرة فور فتح التطبيق
@@ -7727,6 +7856,42 @@
                 }
             }
         }
+
+        function showUpdateBackupNoticeIfNeeded() {
+            var noticeKey = 'aldragat_seen_update_v11_0';
+            try {
+                if (localStorage.getItem(noticeKey) === '1') return;
+            } catch (e) {}
+            var modal = document.getElementById('app-update-notice-modal');
+            if (modal) {
+                modal.style.display = 'flex';
+                modal.style.pointerEvents = 'auto';
+                modal.classList.add('active');
+            }
+        }
+
+        function closeUpdateNoticeModal() {
+            try {
+                localStorage.setItem('aldragat_seen_update_v11_0', '1');
+            } catch (e) {}
+            var modal = document.getElementById('app-update-notice-modal');
+            if (modal) {
+                modal.classList.remove('active');
+                modal.style.display = 'none';
+                modal.style.pointerEvents = 'none';
+            }
+        }
+
+        function closeUpdateNoticeAndBackup() {
+            closeUpdateNoticeModal();
+            if (typeof window.exportFullBackup === 'function') {
+                window.exportFullBackup();
+            }
+        }
+
+        window.showUpdateBackupNoticeIfNeeded = showUpdateBackupNoticeIfNeeded;
+        window.closeUpdateNoticeModal = closeUpdateNoticeModal;
+        window.closeUpdateNoticeAndBackup = closeUpdateNoticeAndBackup;
 
         async function exitApp() {
             var confirmed = await showConfirmDialog(
