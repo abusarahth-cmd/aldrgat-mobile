@@ -1,8 +1,8 @@
 /**
- * Service Worker - سجل الدرجات الذكي (PWA Offline Cache - v11.0)
+ * Service Worker - سجل الدرجات الذكي (PWA Offline Cache - v12.0)
  */
 
-const CACHE_NAME = 'grades-v11.0';
+const CACHE_NAME = 'grades-v12.0';
 
 const STATIC_ASSETS = [
   './',

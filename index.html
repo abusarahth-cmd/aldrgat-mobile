@@ -430,27 +430,46 @@
             color: #dc2626 !important;
             border-color: #fca5a5 !important;
         }
-        .slot-fill-full-btn {
+        .slot-header-actions {
             display: inline-flex;
             align-items: center;
             justify-content: center;
+            gap: 2px;
             margin-top: 2px;
+        }
+        .slot-fill-full-btn,
+        .slot-clear-col-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             padding: 1px 4px;
-            font-size: 9.5px;
+            font-size: 9.5px !important;
             line-height: 1.1;
-            border: 1px solid #10b981;
             border-radius: 4px;
-            background: #ecfdf5;
-            color: #047857;
             cursor: pointer;
             font-weight: 700;
             transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+        }
+        .slot-fill-full-btn {
+            border: 1px solid #10b981;
+            background: #ecfdf5;
+            color: #047857;
         }
         .slot-fill-full-btn:hover {
             background: #10b981;
             color: #ffffff;
         }
-        .slot-fill-full-btn:active {
+        .slot-clear-col-btn {
+            border: 1px solid #ef4444;
+            background: #fef2f2;
+            color: #dc2626;
+        }
+        .slot-clear-col-btn:hover {
+            background: #ef4444;
+            color: #ffffff;
+        }
+        .slot-fill-full-btn:active,
+        .slot-clear-col-btn:active {
             transform: scale(0.94);
         }
 
@@ -1114,7 +1133,7 @@
     <aside class="sidebar">
         <div class="sidebar-header">
             <h2><i class="fas fa-graduation-cap"></i> سجل الدرجات الذكي</h2>
-            <p id="sidebar-subtitle">نظام متابعة ورصد الدرجات (v11.0)</p>
+            <p id="sidebar-subtitle">نظام متابعة ورصد الدرجات (v12.0)</p>
         </div>
         <ul class="nav-menu">
             <li class="nav-item active" onclick="switchTab('dashboard', this)">
@@ -1168,7 +1187,7 @@
             <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
                 <span id="cloud-sync-badge" class="badge" style="background: #f0fdf4; color: #166534; font-size: 0.8rem; font-weight: 700; border: 1.5px solid #86efac; padding: 4px 10px; border-radius: 9999px; display: inline-flex; align-items: center; gap: 4px; cursor: pointer;" onclick="triggerManualCloudSync()" title="المزامنة السحابية المشفّرة (Zero-Knowledge) - اضغط للمزامنة الفورية"><i class="fas fa-cloud"></i> <span>☁️ متزامن سحابياً</span></span>
                 <div id="licenseHeaderBadgeContainer" style="display: flex; align-items: center;"></div>
-                <span id="app-version-badge" class="badge" style="background: #e2e8f0; color: #1e293b; font-size: 0.8rem; font-weight: 800; border: 1.5px solid #cbd5e1; padding: 4px 10px; border-radius: 9999px;">v11.0</span>
+                <span id="app-version-badge" class="badge" style="background: #e2e8f0; color: #1e293b; font-size: 0.8rem; font-weight: 800; border: 1.5px solid #cbd5e1; padding: 4px 10px; border-radius: 9999px;">v12.0</span>
                 <span id="whatsapp-status-badge" class="badge badge-success"><i class="fab fa-whatsapp"></i> واتساب مفعل</span>
                 <div style="text-align: left;">
                     <div id="top-teacher-name" style="font-weight: 700; font-size: 0.9rem;">المعلم: ---</div>
@@ -2189,7 +2208,7 @@
         </div>
     </div>
 
-    <!-- نافذة إشعار التحديث والتنبيه التقني بأخذ نسخة احتياطية (v11.0) -->
+    <!-- نافذة إشعار التحديث والتنبيه التقني بأخذ نسخة احتياطية (v12.0) -->
     <div id="app-update-notice-modal" class="modal-backdrop" style="display: none; z-index: 1000001;">
         <div class="modal-content" style="max-width: 520px; border-radius: 1rem; padding: 1.75rem; border: 1px solid rgba(15, 118, 110, 0.25); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45); text-align: right;">
             <div style="display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1rem;">
@@ -2197,7 +2216,7 @@
                     <i class="fas fa-rocket"></i>
                 </div>
                 <div>
-                    <h3 style="margin: 0; font-size: 1.2rem; color: var(--secondary); font-weight: 800;">تم تحديث النظام إلى الإصدار v11.0</h3>
+                    <h3 style="margin: 0; font-size: 1.2rem; color: var(--secondary); font-weight: 800;">تم تحديث النظام إلى الإصدار v12.0</h3>
                     <span style="font-size: 0.82rem; color: var(--text-muted); font-weight: 600;">تحديث برمجي لتحسين سرعة ودقة رصد الدرجات</span>
                 </div>
             </div>
@@ -2205,8 +2224,8 @@
             <div style="background: #f8fafc; border: 1px solid var(--border); border-radius: 0.65rem; padding: 0.9rem 1rem; margin-bottom: 1rem; font-size: 0.9rem; line-height: 1.7; color: #334155;">
                 <div style="font-weight: 800; color: var(--primary); margin-bottom: 0.35rem;"><i class="fas fa-sparkles"></i> أبرز الميزات المضافة في هذا الإصدار:</div>
                 <ul style="margin: 0; padding-right: 1.2rem;">
-                    <li>إمكانية <strong>منح الدرجة الكاملة لجميع الطلاب دفعة واحدة</strong> لكل خانة تقييم على حدة مباشرة من رأس العمود.</li>
-                    <li>تمييز خانة <strong>المجموع الكلي باللون الأحمر</strong> تلقائياً في حال انخفاض مجموع الطالب عن <strong>50%</strong>.</li>
+                    <li>إضافة زر <strong>مسح درجات العمود بالكامل بضغطة زر</strong> في رأس كل خانة تقييم أثناء إدخال الدرجات (بجانب زر منح الدرجة الكاملة).</li>
+                    <li>إظهار <strong>رسالة تأكيد قبل حذف درجات العمود</strong> لحماية السجلات من المسح غير المقصود، مع تحديث المجاميع والحفظ التلقائي فوراً.</li>
                 </ul>
             </div>
 
@@ -5565,7 +5584,7 @@
                 theadRow1 += '<th colspan="' + (t.slots + 1) + '" style="background: ' + headerBg + '; color: ' + headerColor + '; padding: 4px 3px; font-size: 11px; white-space: normal; overflow: visible; text-overflow: clip; vertical-align: middle; line-height: 1.25;">' + t.name + ' (من ' + t.max + ')</th>';
                 for (var i = 1; i <= t.slots; i++) {
                     var slotIdx = i - 1;
-                    theadRow2 += '<th style="font-size: 11px; width: 42px; min-width: 38px; max-width: 48px; padding: 2px 1px; font-weight: 700;"><div>خ' + i + '</div><button type="button" class="slot-fill-full-btn" title="منح الدرجة الكاملة (' + t.max + ') لجميع ' + (isGirls ? 'الطالبات' : 'الطلاب') + ' في خ' + i + '" onclick="fillFullMarksForSlot(\'' + sub.id + '\', \'' + t.id + '\', ' + slotIdx + ')"><i class="fas fa-check-double"></i></button></th>';
+                    theadRow2 += '<th style="font-size: 11px; width: 46px; min-width: 42px; max-width: 54px; padding: 2px 1px; font-weight: 700;"><div>خ' + i + '</div><div class="slot-header-actions"><button type="button" class="slot-fill-full-btn" title="منح الدرجة الكاملة (' + t.max + ') لجميع ' + (isGirls ? 'الطالبات' : 'الطلاب') + ' في خ' + i + '" onclick="fillFullMarksForSlot(\'' + sub.id + '\', \'' + t.id + '\', ' + slotIdx + ')"><i class="fas fa-check-double"></i></button><button type="button" class="slot-clear-col-btn" title="مسح جميع الدرجات في عمود خ' + i + '" onclick="clearMarksForSlot(\'' + sub.id + '\', \'' + t.id + '\', ' + slotIdx + ')"><i class="fas fa-eraser"></i></button></div></th>';
                 }
                 var sumBg = isGirls ? '#fdf2f8' : '#dcfce7';
                 var sumColor = isGirls ? '#9d174d' : '#166534';
@@ -5818,6 +5837,42 @@
             await saveData();
             renderGradeEntryTable();
             showToast('تم منح الدرجة الكاملة (' + maxVal + ') لجميع ' + (isGirls ? 'الطالبات' : 'الطلاب') + ' في (' + typeObj.name + ' - خ' + (slot + 1) + ') بنجاح!', 'success');
+        }
+
+        async function clearMarksForSlot(subId, typeId, slot) {
+            var sub = (appData.subjects || []).find(function(s) { return s.id === subId; });
+            var typeObj = sub ? (sub.types || []).find(function(t) { return t.id === typeId; }) : null;
+            if (!sub || !typeObj) return;
+
+            var selectedGrade = document.getElementById('entry-grade-select') ? document.getElementById('entry-grade-select').value : '';
+            var selectedClass = document.getElementById('entry-class-select') ? document.getElementById('entry-class-select').value : '';
+            var students = (appData.students || []).filter(function(s) { return s.grade === selectedGrade && s.className === selectedClass; });
+            var isGirls = appData.settings && appData.settings.gender === 'girls';
+
+            if (students.length === 0) {
+                showToast('لا يوجد ' + (isGirls ? 'طالبات' : 'طلاب') + ' في هذا الفصل لمسح الدرجات!', 'warning');
+                return;
+            }
+
+            var confirmMsg = 'هل تريد بالتأكيد حذف الدرجات لهذا العمود (' + typeObj.name + ' - خ' + (slot + 1) + ') لجميع ' + (isGirls ? 'الطالبات' : 'الطلاب') + ' في (' + selectedGrade + ' - فصل ' + selectedClass + ')؟';
+            var confirmed = false;
+            if (typeof showConfirmDialog === 'function') {
+                confirmed = await showConfirmDialog(confirmMsg, 'تأكيد حذف درجات العمود', 'fas fa-eraser', 'btn-danger', 'نعم، حذف الدرجات');
+            } else {
+                confirmed = window.confirm(confirmMsg);
+            }
+            if (!confirmed) return;
+
+            students.forEach(function(stu) {
+                var key = sub.id + '_' + stu.id + '_' + typeObj.id + '_' + slot;
+                if (appData.grades && appData.grades[key] !== undefined) {
+                    delete appData.grades[key];
+                }
+            });
+
+            await saveData();
+            renderGradeEntryTable();
+            showToast('تم مسح درجات العمود (' + typeObj.name + ' - خ' + (slot + 1) + ') لجميع ' + (isGirls ? 'الطالبات' : 'الطلاب') + ' بنجاح!', 'success');
         }
 
         function getSelectedTermAndPeriod(overrideTerm, overridePeriod) {
@@ -7491,6 +7546,7 @@
         window.updateArchiveSuggestedTitle = updateArchiveSuggestedTitle;
         window.clearCurrentGradeCells = clearCurrentGradeCells;
         window.fillFullMarksForSlot = fillFullMarksForSlot;
+        window.clearMarksForSlot = clearMarksForSlot;
 
         function renderDashboard() {
             document.getElementById('dash-total-students').textContent = appData.students.length;
@@ -7858,7 +7914,7 @@
         }
 
         function showUpdateBackupNoticeIfNeeded() {
-            var noticeKey = 'aldragat_seen_update_v11_0';
+            var noticeKey = 'aldragat_seen_update_v12_0';
             try {
                 if (localStorage.getItem(noticeKey) === '1') return;
             } catch (e) {}
@@ -7872,7 +7928,7 @@
 
         function closeUpdateNoticeModal() {
             try {
-                localStorage.setItem('aldragat_seen_update_v11_0', '1');
+                localStorage.setItem('aldragat_seen_update_v12_0', '1');
             } catch (e) {}
             var modal = document.getElementById('app-update-notice-modal');
             if (modal) {
