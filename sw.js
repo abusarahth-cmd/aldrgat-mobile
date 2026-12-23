@@ -1,8 +1,8 @@
 /**
- * Service Worker - سجل الدرجات الذكي (PWA Offline Cache - v12.0)
+ * Service Worker - سجل الدرجات الذكي (PWA Offline Cache - v13)
  */
 
-const CACHE_NAME = 'grades-v12.0';
+const CACHE_NAME = 'grades-v13';
 
 const STATIC_ASSETS = [
   './',
@@ -57,19 +57,22 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
 
-  // استثناء خادم الواتساب وخوادم Firebase و cdnjs ليمروا للشبكة مباشرة دون اعتراض من الكاش
+  // استثناء خادم الواتساب وخوادم Firebase و GitHub (ملف التراخيص أونلاين) و cdnjs ليمروا للشبكة مباشرة دون اعتراض من الكاش
   if (url.hostname.includes('onrender.com') ||
       url.hostname.includes('cdnjs.cloudflare.com') ||
       url.hostname.includes('firestore.googleapis.com') ||
       url.hostname.includes('firebaseio.com') ||
       url.hostname.includes('firebaseapp.com') ||
-      url.hostname.includes('gstatic.com')) {
+      url.hostname.includes('gstatic.com') ||
+      url.hostname.includes('raw.githubusercontent.com') ||
+      url.hostname.includes('api.github.com')) {
     return; // تمرير مباشر للشبكة دون اعتراض من الكاش
   }
 
-  // استراتيجية Network First للملفات الرئيسية (HTML و Manifest و التنقل) للتحديث التلقائي الفوري
+  // استراتيجية Network First للملفات الرئيسية (HTML و Manifest و license-guard و التنقل) للتحديث التلقائي الفوري
   const isMainAsset = req.mode === 'navigate' ||
                       url.pathname.endsWith('/index.html') ||
+                      url.pathname.endsWith('/license-guard.js') ||
                       url.pathname.endsWith('/') ||
                       url.pathname.endsWith('/manifest.json');
 

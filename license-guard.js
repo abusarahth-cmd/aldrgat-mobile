@@ -627,6 +627,12 @@
                   تفعيل
                 </button>
               </div>
+              <button type="button"
+                      id="btnCheckOnlineLicense"
+                      onclick="window.LicenseGuard.checkOnlineActivation({ silent: false })"
+                      style="margin-top: 8px; width: 100%; padding: 10px 14px; background: linear-gradient(135deg, #0284c7, #2563eb); color: #ffffff; border: none; border-radius: 8px; font-size: 13px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 2px 6px rgba(2, 132, 199, 0.3);">
+                <span>☁️</span> <span>تحقق من التفعيل أونلاين</span>
+              </button>
               <div id="licenseFeedbackMsg" style="display: none; font-size: 12px; font-weight: 700; padding: 8px 10px; border-radius: 6px; margin-top: 8px; text-align: center;"></div>
             </div>
 
@@ -730,6 +736,176 @@
     }
   }
 
+  // 13.5 نظام التحقق والتفعيل أونلاين عبر GitHub (licenses.json)
+  const ONLINE_LICENSE_URL = 'https://raw.githubusercontent.com/abusarahth-cmd/drjatonlin/main/licenses.json';
+  const ONLINE_EXT_STORAGE_KEY = 'aldragat_online_ext_ids';
+
+  function getAppliedOnlineExtIds() {
+    try {
+      const raw = localStorage.getItem(ONLINE_EXT_STORAGE_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveAppliedOnlineExtId(extId) {
+    try {
+      const arr = getAppliedOnlineExtIds();
+      if (!arr.includes(extId)) {
+        arr.push(extId);
+        localStorage.setItem(ONLINE_EXT_STORAGE_KEY, JSON.stringify(arr));
+      }
+    } catch (e) {}
+  }
+
+  function showOnlineFeedback(text, type) {
+    const feedback = document.getElementById('licenseFeedbackMsg');
+    if (!feedback) return;
+    feedback.style.display = 'block';
+    if (type === 'success') {
+      feedback.style.background = '#ecfdf5';
+      feedback.style.color = '#065f46';
+      feedback.style.border = '1px solid #a7f3d0';
+    } else if (type === 'info') {
+      feedback.style.background = '#eff6ff';
+      feedback.style.color = '#1e40af';
+      feedback.style.border = '1px solid #bfdbfe';
+    } else {
+      feedback.style.background = '#fffbeb';
+      feedback.style.color = '#92400e';
+      feedback.style.border = '1px solid #fde68a';
+    }
+    feedback.innerText = text;
+  }
+
+  async function checkOnlineActivation(options) {
+    const silent = !!(options && options.silent);
+    const devId = String(currentDeviceId || '').trim().toUpperCase();
+    if (!devId) return { status: 'no_device' };
+
+    const btn = !silent ? document.getElementById('btnCheckOnlineLicense') : null;
+    if (btn) btn.disabled = true;
+    if (!silent) {
+      showOnlineFeedback('⏳ جاري الاتصال بخادم التفعيل والتحقق من جهازك...', 'info');
+    }
+
+    let controller = null;
+    let timerId = null;
+    try {
+      if (typeof AbortController !== 'undefined') {
+        controller = new AbortController();
+        timerId = setTimeout(() => controller.abort(), 8000);
+      }
+      const res = await fetch(`${ONLINE_LICENSE_URL}?t=${Date.now()}`, {
+        cache: 'no-store',
+        signal: controller ? controller.signal : undefined
+      });
+      if (timerId) clearTimeout(timerId);
+
+      if (res.status === 404) {
+        if (!silent) {
+          showOnlineFeedback(`رقم جهازك (${devId}) غير مفعّل أونلاين بعد. أرسله للمطور لتفعيله أونلاين أو استلام الكود.`, 'warn');
+        }
+        return { status: 'not_listed' };
+      }
+      if (!res.ok) throw new Error('HTTP_' + res.status);
+
+      const data = await res.json();
+      if (!data || typeof data !== 'object') {
+        if (!silent) {
+          showOnlineFeedback(`رقم جهازك (${devId}) غير مفعّل أونلاين بعد.`, 'warn');
+        }
+        return { status: 'not_listed' };
+      }
+
+      const activatedList = Array.isArray(data.activated)
+        ? data.activated.map(x => String(x || '').trim().toUpperCase())
+        : [];
+      const devicesMap = (data.devices && typeof data.devices === 'object') ? data.devices : {};
+      let entry = devicesMap[devId] || devicesMap[devId.toLowerCase()] || null;
+      if (!entry) {
+        const matchedKey = Object.keys(devicesMap).find(k => String(k || '').trim().toUpperCase() === devId);
+        if (matchedKey) entry = devicesMap[matchedKey];
+      }
+
+      // 1. تفعيل دائم أونلاين
+      if (activatedList.includes(devId) || (entry && String(entry.status || '').toLowerCase() === 'active')) {
+        const permCode = sha256Hex(devId + PROGRAM_SALT).substring(0, 10).toUpperCase();
+        const actRes = activateSoftware(permCode);
+        if (actRes && actRes.success) {
+          if (!silent) {
+            showOnlineFeedback('✅ تم تفعيل البرنامج أونلاين بنجاح مدى الحياة!', 'success');
+            if (typeof window.saveData === 'function') {
+              try { window.saveData(); } catch (e) {}
+            }
+            setTimeout(() => closeOverlay(), 1200);
+          } else {
+            closeOverlay();
+          }
+          return { status: 'activated' };
+        }
+      }
+
+      // 2. تمديد أونلاين
+      if (entry && String(entry.status || '').toLowerCase() === 'extend') {
+        const days = Math.max(1, Number(entry.days) || 5);
+        const extId = String(entry.extendId || ('ext_' + days));
+        const applied = getAppliedOnlineExtIds();
+        if (applied.includes(extId)) {
+          if (!silent) {
+            showOnlineFeedback('تم تطبيق هذا التمديد مسبقاً على جهازك.', 'warn');
+          }
+          return { status: 'already_extended' };
+        }
+
+        saveAppliedOnlineExtId(extId);
+        const now = Date.now();
+        const addMs = days * 24 * 60 * 60 * 1000;
+        const local = readLocalStorageState() || {};
+        const idb = cachedIdbState || {};
+        const currentExpiry = resolveCurrentExpiry(local, idb, now);
+        const baseTime = (now > currentExpiry) ? now : currentExpiry;
+        const newExpiry = baseTime + addMs;
+
+        const state = {
+          deviceId: currentDeviceId,
+          aldragat_first_run: newExpiry - TRIAL_DURATION_MS,
+          aldragat_trial_end: newExpiry,
+          aldragat_last_seen: now,
+          aldragat_activated: false,
+          aldragat_license_key: ''
+        };
+        writeLocalStorageState(state);
+        saveToIndexedDB(state);
+        cachedIdbState = Object.assign({}, cachedIdbState, state);
+
+        updateUI();
+        if (!silent) {
+          showOnlineFeedback(`✅ تم تمديد الفترة التجريبية أونلاين لمدة ${days} أيام بنجاح!`, 'success');
+          setTimeout(() => closeOverlay(), 1200);
+        } else {
+          closeOverlay();
+        }
+        return { status: 'extended', days };
+      }
+
+      if (!silent) {
+        showOnlineFeedback(`رقم جهازك (${devId}) غير مفعّل أونلاين بعد. أرسله للمطور لتفعيله أونلاين أو استلام الكود.`, 'warn');
+      }
+      return { status: 'not_listed' };
+    } catch (err) {
+      if (timerId) clearTimeout(timerId);
+      if (!silent) {
+        showOnlineFeedback('⚠️ تعذر الاتصال بخادم التفعيل أونلاين. تأكد من الإنترنت أو أدخل كود التفعيل اليدوي.', 'warn');
+      }
+      return { status: 'offline' };
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
   // 14. الواجهة البرمجية العامة window.LicenseGuard
   window.LicenseGuard = {
     getDeviceId: () => currentDeviceId,
@@ -737,6 +913,7 @@
     getState: () => globalLicenseState,
     evaluate: evaluateLicenseState,
     activate: activateSoftware,
+    checkOnlineActivation: checkOnlineActivation,
     calculateExtensionCode: () => calculateExtensionCode(currentDeviceId),
     getUsedExtCodes: getUsedExtCodes,
     openActivationModal: (isEarly) => {
@@ -823,6 +1000,9 @@
   async function onReady() {
     await getFromIndexedDB();
     updateUI();
+    if (!globalLicenseState || !globalLicenseState.isActivated) {
+      checkOnlineActivation({ silent: true }).catch(() => {});
+    }
     setInterval(updateUI, 60000);
   }
 
